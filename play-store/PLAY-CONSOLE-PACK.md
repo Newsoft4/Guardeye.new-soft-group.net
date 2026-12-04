@@ -16,7 +16,7 @@ Prepared 13 October 2026. Google changes its forms and limits; check each screen
 | Release notes | Ready, below | Section 7 |
 | Phone screenshots (at least 2) | Ready: five taken from the running app, 21 October 2026 | `graphics/screenshots/` |
 | Signed app bundle (`app-release.aab`) | App compiled and running on a phone (21 October 2026); build the signed bundle as in `docs/RELEASE.md` | Section 6 |
-| Privacy policy web page | Approved after legal review, 21 October 2026; goes live with the website at new-soft-group.net/privacy | Section 2 |
+| Privacy policy web page | Approved after legal review, 21 October 2026; goes live with the website at guardeye.new-soft-group.net/privacy | Section 2 |
 | Play developer account for Newsoft | **For the Chairman to open** | Section 1 |
 
 Nothing can be uploaded to Play Console until the first three "Not ready" items are done.

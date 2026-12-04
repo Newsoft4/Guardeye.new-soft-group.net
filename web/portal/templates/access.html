@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Enter your access code{% endblock %}
+{% block content %}
+<section class="stack narrow-page">
+  <h1>Enter your access code</h1>
+  <p class="lead">Newsoft sends an access code once your organisation's payment is received. Each code opens the portal once, for the plan and period paid for.</p>
+  <form class="stack" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>Access code <input name="code" type="text" placeholder="GFD-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" required class="code-input"></label>
+    <button type="submit">Continue</button>
+  </form>
+  <p class="mute">You will be asked to sign in or register first, so the access is tied to your organisation's account. Codes use letters and digits only; dashes and capitals do not matter.</p>
+  <p class="mute">Your code is sent by Newsoft to your registered contact email once payment is confirmed. Did not receive it? Write to <a href="mailto:{{ config.CONTACT_EMAIL }}">{{ config.CONTACT_EMAIL }}</a> with your payment reference.</p>
+</section>
+{% endblock %}

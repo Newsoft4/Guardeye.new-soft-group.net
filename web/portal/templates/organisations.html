@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Guard Eye for organisations{% endblock %}
+{% block content %}
+<section class="stack">
+  <h1>Guard Eye for your organisation and its people</h1>
+  <p class="lead">Newsoft gives your organisation one access code or API key. With it you open your portal and invite your employees, as many as Newsoft agrees with you (10, 1,000, 100,000 or more), each of whom receives a personal join code for the app. The portal holds app intelligence and your invitation list only; the app itself keeps no account.</p>
+  <div class="row">
+    <a class="button" href="{{ url_for('register') }}">Register your organisation</a>
+    <a class="button quiet" href="{{ url_for('access') }}">I have an access code</a>
+    <a class="button quiet" href="{{ url_for('login') }}">Sign in</a>
+  </div>
+</section>
+
+<section class="stack">
+  <h2>What you get</h2>
+  <table class="ledger">
+    <tbody>
+      <tr><td>Employee seats</td><td>Invite your staff from the Members page, one email address each. Every person gets a personal join code that activates Guard Eye on their phone for the length of your subscription. Free a seat and reuse it when someone leaves.</td></tr>
+      <tr><td>Signed risk list</td><td>The maintained list of remote-control, screen-mirroring and stalkerware apps, with a digital signature your systems can verify before trusting it.</td></tr>
+      <tr><td>App-check API</td><td>Ask whether an Android package is on the risk list, and whether its signing certificate matches the genuine publisher. Useful at login and before high-value transfers.</td></tr>
+      <tr><td>Working demo</td><td>The interactive simulation of each attack and Guard Eye's response, for fraud, product and customer-care training.</td></tr>
+      <tr><td>Genuine-app registry</td><td>Submit your own app's signing certificate so Guard Eye can tell your customers when a copy is fake.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="stack">
+  <h2>Plans</h2>
+  <div class="grid">
+    {% for p in plans.plans.values() %}
+    <div class="card">
+      <h3>{{ p.name }}</h3>
+      <p>{{ p.summary }}</p>
+      <p class="mute">{{ p.months }} months. Up to {{ p.api_calls_per_minute }} API calls a minute.</p>
+      <p class="big">{% if p.amount_minor > 0 %}{{ plans.currency }} {{ "{:,.2f}".format(p.amount_minor / 100) }}{% else %}Price on request{% endif %}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="stack">
+  <h2>How access opens</h2>
+  <ol class="steps plain">
+    <li><strong>Register</strong> with a work email. Nothing opens until payment.</li>
+    <li><strong>Pay</strong> by card through Paystack, or ask for an invoice and pay by bank transfer.</li>
+    <li><strong>Open the portal.</strong> Card payments open it at once. For invoices and transfers, Newsoft issues an access code for 1 month, 3 months, 1 year, 2 years or 3 years, with the number of employee seats agreed, and sends it to your registered contact email, to enter at <a href="{{ url_for('access') }}">Access code</a>.</li>
+    <li><strong>Invite your employees.</strong> Paste their email addresses on the Members page; each receives a join code to enter in the app under Settings, Your access.</li>
+  </ol>
+  <p class="mute">Enquiries: <a href="mailto:{{ config.CONTACT_EMAIL }}">{{ config.CONTACT_EMAIL }}</a>.</p>
+</section>
+{% endblock %}

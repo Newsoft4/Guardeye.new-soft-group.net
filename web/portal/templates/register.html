@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Register · Guard Eye{% endblock %}
+{% block content %}
+<h1>Register your organisation</h1>
+<p class="lead">The portal opens after your subscription payment is confirmed or your access code is entered.</p>
+<form class="stack" method="post">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <label>Organisation name <input id="name" type="text" name="name" required maxlength="120" autocomplete="organization"></label>
+  <label>Work email <input id="email" type="email" name="email" required autocomplete="username"></label>
+  <label>Password (at least 12 characters) <input id="password" type="password" name="password" required minlength="12" autocomplete="new-password"></label>
+  <button type="submit">Create account</button>
+</form>
+{% endblock %}

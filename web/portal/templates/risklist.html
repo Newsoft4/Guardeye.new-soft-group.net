@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Risk list · Guard Eye{% endblock %}
+{% block content %}
+<h1>Risk list</h1>
+<p class="mute">Version {{ risk.version }}, issued {{ risk.issued }}. {{ rows|length }} of {{ risk.risky|length }} apps shown.</p>
+<form class="row" method="get">
+  <label for="q" class="label">Search</label>
+  <input id="q" type="search" name="q" value="{{ q }}" placeholder="App or package name" class="narrow">
+  <button class="quiet" type="submit">Search</button>
+</form>
+<div class="table-wrap"><table>
+  <thead><tr><th>App</th><th>Package</th><th>Category</th><th>Severity</th><th>Shield</th><th>Shown to the owner</th></tr></thead>
+  <tbody>
+  {% for e in rows %}
+    <tr>
+      <td>{{ e.name }}</td>
+      <td class="mono">{{ e.package }}</td>
+      <td>{{ e.category.replace('_', ' ') }}</td>
+      <td><span class="pill {{ 'bad' if e.severity == 'high' else 'warn' }}">{{ e.severity }}</span></td>
+      <td>{{ "Blocked" if e.block else "Listed only" }}</td>
+      <td>{{ e.reason.en }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6">No app matches that search.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

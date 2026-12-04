@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Overview · Guard Eye{% endblock %}
+{% block content %}
+{% set org = current_org() %}
+<h1>{{ org.name }}</h1>
+<div class="grid">
+  <div class="card"><span class="label">Subscription</span><p class="big">{{ org.paid_until[:10] if org.paid_until else "Admin" }}</p><p class="mute">{{ "Active until this date" if org.paid_until else "Newsoft administrator" }}</p></div>
+  <div class="card"><span class="label">Risk list version</span><p class="big">{{ risk.version }}</p><p class="mute">Issued {{ risk.issued }}</p></div>
+  <div class="card"><span class="label">Risky apps listed</span><p class="big">{{ risk.risky|length }}</p><p class="mute">{% for c, n in categories.items() %}{{ n }} {{ c.replace('_', ' ') }}{% if not loop.last %}, {% endif %}{% endfor %}</p></div>
+  <div class="card"><span class="label">Genuine apps covered</span><p class="big">{{ risk.genuine|length }}</p><p class="mute">Used by the fake app detector</p></div>
+</div>
+<div class="grid">
+  <div class="card"><h3>Browse the risk list</h3><p>Every listed app, its category and whether Guard Eye's Shield blocks it.</p><p><a class="button quiet" href="{{ url_for('portal_risklist') }}">Open the list</a></p></div>
+  <div class="card"><h3>Invite your employees</h3><p>{{ "{:,}".format(org.seats or 0) }} seat{{ "" if (org.seats or 0) == 1 else "s" }} from Newsoft. Each employee gets a personal join code for the app.</p><p><a class="button quiet" href="{{ url_for('portal_members') }}">Open Members</a></p></div>
+  <div class="card"><h3>Connect your systems</h3><p>You have {{ active_keys }} active API key{{ "" if active_keys == 1 else "s" }}.</p><div class="row"><a class="button quiet" href="{{ url_for('portal_keys') }}">Manage keys</a><a class="button quiet" href="{{ url_for('portal_docs') }}">Read the API guide</a></div></div>
+  {% if is_admin(org) %}<div class="card private"><h3>Private: access codes</h3><p>Issue a paid access code for 1 month to 3 years, or a batch of up to 50,000 codes for a bank, and email it or copy it. Only the Newsoft administrator sees this.</p><p><a class="button" href="{{ url_for('admin_home') }}">Open the administrator page</a></p></div>{% endif %}
+  <div class="card"><h3>See Guard Eye at work</h3><p>The interactive simulation of each attack and Guard Eye's response.</p><p><a class="button quiet" href="{{ url_for('portal_demo') }}">Open the demo</a></p></div>
+</div>
+{% endblock %}

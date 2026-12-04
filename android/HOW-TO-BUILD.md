@@ -1,7 +1,7 @@
 # Android source goes here
 
 This folder receives the Android project (`app/`, `core/`, `gradle/`, `gradlew`, `build.gradle.kts`,
-`settings.gradle.kts`, `gradle.properties`) from the GuardFraud247 source tree held by Newsoft's developer.
+`settings.gradle.kts`, `gradle.properties`) from the Guard Eye source tree held by Newsoft's developer.
 
 Steps for the developer, once:
 

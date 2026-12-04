@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Guard Eye by Newsoft International{% endblock %}</title>
+<meta name="description" content="{% block description %}Guard Eye is Newsoft International's phone security app, built to protect everyday bank users from scammers and give mobile phone users more protection. It blocks remote-control apps and alerts you the moment anything tries to see or steer your phone.{% endblock %}">
+<link rel="icon" href="{{ url_for('static', filename='img/guardeye-icon.png') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="{{ url_for('landing') }}"><img src="{{ url_for('static', filename='img/guardeye-eye.svg') }}" alt="" width="34" height="34">Guard Eye<small>by Newsoft International</small></a>
+  <nav aria-label="Main">
+    {% set org = current_org() %}
+    {% if org and is_active(org) %}
+      <a href="{{ url_for('portal_home') }}">Overview</a>
+      <a href="{{ url_for('portal_risklist') }}">Risk list</a>
+      <a href="{{ url_for('portal_members') }}">Members</a>
+      <a href="{{ url_for('portal_keys') }}">API keys</a>
+      <a href="{{ url_for('portal_docs') }}">API guide</a>
+      <a href="{{ url_for('portal_demo') }}">Demo</a>
+    {% else %}
+      <a href="{{ url_for('landing') }}#stops">What it stops</a>
+      <a href="{{ url_for('landing') }}#demo">Demo</a>
+      <a href="{{ url_for('organisations') }}">For organisations</a>
+      <a href="{{ url_for('access') }}">Access code</a>
+    {% endif %}
+    {% if org and is_admin(org) %}
+      <a href="{{ url_for('admin_home') }}">Administrator</a>
+    {% endif %}
+    {% if org %}
+      <a href="{{ url_for('billing') }}">Billing</a>
+      <a href="{{ url_for('change_password') }}">Password</a>
+      <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="link" type="submit">Sign out</button></form>
+    {% else %}
+      <a href="{{ url_for('login') }}">Sign in</a>
+      <a class="button small" href="{{ url_for('landing') }}#download">Get the app</a>
+    {% endif %}
+  </nav>
+</div></header>
+<main class="{% block mainclass %}page{% endblock %}">
+  {% with messages = get_flashed_messages() %}{% if messages %}<div class="bar-in">{% for message in messages %}<div class="flash" role="status">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer><div class="bar-in foot">
+  <div>
+    <strong>Newsoft International Ltd</strong><br>
+    Winstre Road, Borehamwood, London, United Kingdom. Company number 11564121.<br>
+    Software developed by Newsoft International Ltd, UK, and marketed by Newsoft Plc, Suite 409, Adamawa Plaza, Central Business District, Abuja, Nigeria. “Newsoft” on this site means Newsoft International Ltd.
+  </div>
+  <div>
+    <a href="mailto:{{ config.CONTACT_EMAIL }}">{{ config.CONTACT_EMAIL }}</a><br>
+    <a href="mailto:{{ config.PRIVACY_EMAIL }}">{{ config.PRIVACY_EMAIL }}</a><br>
+  </div>
+  <div>
+    <a href="{{ url_for('privacy') }}">Privacy policy</a><br>
+    <a href="{{ url_for('organisations') }}">For organisations</a><br>
+    <a href="https://new-soft-group.net">new-soft-group.net</a>
+  </div>
+  <p class="foot-note">Guard Eye is hosted in Switzerland under Swiss data protection law. It collects no personal data from phone owners.</p>
+</div></footer>
+</body>
+</html>

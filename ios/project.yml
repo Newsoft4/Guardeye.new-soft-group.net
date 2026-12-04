@@ -1,0 +1,24 @@
+# Guard Eye for iPhone. Generate the Xcode project with XcodeGen:  brew install xcodegen && xcodegen
+# This edition is NOT released. It covers what Apple allows: device health, the vault and scam guidance.
+name: Guard Eye
+options:
+  bundleIdPrefix: com.newsoftplc
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  Guard Eye:
+    type: application
+    platform: iOS
+    sources: [Guard Eye]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.newsoftplc.guardfraud247
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Guard Eye
+        INFOPLIST_KEY_NSFaceIDUsageDescription: Guard Eye uses Face ID to unlock your vault.
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait

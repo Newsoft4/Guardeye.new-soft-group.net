@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Apply your access code{% endblock %}
+{% block content %}
+{% set org = current_org() %}
+<section class="stack narrow-page">
+  <h1>Apply your access code</h1>
+  <p class="lead">The code will open the portal for {{ org.name }}.</p>
+  <form class="stack" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>Access code <input name="code" type="text" value="{{ code }}" placeholder="GFD-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" required class="code-input"></label>
+    <button type="submit">Apply code</button>
+  </form>
+  <p class="mute">No code? <a href="{{ url_for('billing') }}">Pay by card or request an invoice</a> instead.</p>
+</section>
+{% endblock %}

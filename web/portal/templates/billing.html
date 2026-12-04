@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Billing · Guard Eye{% endblock %}
+{% block content %}
+{% set org = current_org() %}
+<h1>Billing</h1>
+<div class="card">
+  <span class="label">Subscription for {{ org.name }}</span>
+  {% if is_active(org) %}
+    <p><span class="pill ok">Active</span> until {{ org.paid_until[:10] }} · {{ plans.plans[org.plan].name if org.plan in plans.plans else org.plan }} plan</p>
+    <p><a class="button" href="{{ url_for('portal_home') }}">Open the portal</a></p>
+  {% else %}
+    <p><span class="pill warn">Not active</span> The portal opens when your payment is confirmed.</p>
+  {% endif %}
+</div>
+
+<h2>{% if is_active(org) %}Renew or change plan{% else %}Choose a plan{% endif %}</h2>
+<div class="grid">
+  {% for p in plans.plans.values() %}
+  <div class="card">
+    <h3>{{ p.name }}</h3>
+    <p>{{ p.summary }}</p>
+    <p class="mute">{{ p.months }} months · up to {{ p.api_calls_per_minute }} API calls a minute</p>
+    <p class="big">{% if p.amount_minor > 0 %}{{ plans.currency }} {{ "{:,.2f}".format(p.amount_minor / 100) }}{% else %}Price on request{% endif %}</p>
+    <div class="row">
+      {% if p.amount_minor > 0 and card_ready %}
+      <form method="post" action="{{ url_for('checkout') }}">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="plan" value="{{ p.id }}">
+        <button type="submit">Pay by card</button>
+      </form>
+      {% endif %}
+      <form method="post" action="{{ url_for('request_invoice') }}">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="plan" value="{{ p.id }}">
+        <button class="quiet" type="submit">Request an invoice</button>
+      </form>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+<p class="mute">Card payments are processed by Paystack; this portal never sees your card details. To pay by bank transfer, request an invoice or write to {{ config.CONTACT_EMAIL }}. Once Newsoft receives the payment it sends an access code: <a href="{{ url_for('redeem') }}">apply it here</a>.</p>
+
+{% if history %}
+<h2>Payments</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Date</th><th>Plan</th><th>Months</th><th>Method</th><th>Reference</th></tr></thead>
+  <tbody>
+  {% for h in history %}
+    <tr><td>{{ h.created[:10] }}</td><td>{{ h.plan }}</td><td>{{ h.months }}</td><td>{{ {"paystack": "Card (Paystack)", "code": "Access code"}.get(h.channel, "Invoice or transfer") }}</td><td class="mono">{{ h.reference }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endif %}
+{% endblock %}

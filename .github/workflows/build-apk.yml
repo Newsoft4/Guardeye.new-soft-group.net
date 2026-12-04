@@ -69,7 +69,7 @@ jobs:
           test -n "$LIST_KEY" || { echo "::error::GUARDEYE_LIST_PUBLIC_KEY secret is missing"; exit 1; }
           chmod +x gradlew
           ./gradlew --no-daemon :app:assembleRelease :app:bundleRelease \
-            -PguardeyeListKey="$LIST_KEY" -Pguardfraud247ListKey="$LIST_KEY"
+            -PguardeyeListKey="$LIST_KEY"
           cp app/build/outputs/apk/release/app-release.apk ../guardeye.apk
           cp app/build/outputs/bundle/release/app-release.aab ../guardeye.aab
           sha256sum ../guardeye.apk ../guardeye.aab > ../SHA256SUMS.txt

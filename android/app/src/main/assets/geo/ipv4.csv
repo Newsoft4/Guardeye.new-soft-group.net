@@ -1,0 +1,7 @@
+# GUARDFRAUD247 on-device IP location table.
+# Format: startIp,endIp,countryCode,city,operator
+# This sample covers only the reserved documentation ranges, so the feature can be tested.
+# Build the real table with tools/build_geo_table.py from a licensed IP-to-location database.
+192.0.2.0,192.0.2.255,ZZ,Test City,Documentation range TEST-NET-1
+198.51.100.0,198.51.100.255,ZZ,Test City,Documentation range TEST-NET-2
+203.0.113.0,203.0.113.255,ZZ,Test City,Documentation range TEST-NET-3

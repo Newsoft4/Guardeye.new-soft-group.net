@@ -1,0 +1,10 @@
+{
+  "_comment": "Subscription plans for the Guard Eye organisation portal. amount_minor is the price in the smallest currency unit (kobo for NGN). 0 means 'price on request': online card payment is switched off for that plan and the customer is asked to request an invoice. SET REAL PRICES BEFORE LAUNCH.",
+  "currency": "NGN",
+  "plans": [
+    {"id": "standard", "name": "Standard", "months": 12, "amount_minor": 0,
+     "summary": "Risk-intelligence feed and app-check API for one organisation.", "api_calls_per_minute": 60},
+    {"id": "enterprise", "name": "Enterprise", "months": 12, "amount_minor": 0,
+     "summary": "Higher API limits and priority listing of newly reported apps.", "api_calls_per_minute": 600}
+  ]
+}

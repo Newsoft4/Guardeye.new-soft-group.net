@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}API keys · Guard Eye{% endblock %}
+{% block content %}
+<h1>API keys</h1>
+{% if new_key %}
+<div class="keybox">
+  <strong>Copy this key now. It is shown only once.</strong>
+  <p class="mono">{{ new_key }}</p>
+</div>
+{% endif %}
+<form class="stack" method="post">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <label>Name for the new key <input id="label" type="text" name="label" maxlength="60" placeholder="For example: fraud engine, production"></label>
+  <button type="submit">Create a key</button>
+</form>
+<div class="table-wrap"><table>
+  <thead><tr><th>Name</th><th>Key starts with</th><th>Created</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for k in keys %}
+    <tr>
+      <td>{{ k.label }}</td><td class="mono">{{ k.prefix }}…</td><td>{{ k.created[:10] }}</td>
+      <td>{% if k.revoked %}<span class="pill bad">Revoked {{ k.revoked[:10] }}</span>{% else %}<span class="pill ok">Active</span>{% endif %}</td>
+      <td>{% if not k.revoked %}<form method="post" action="{{ url_for('revoke_key', key_id=k.id) }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="quiet" type="submit">Revoke</button></form>{% endif %}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="5">No keys yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+<p class="mute">Keys are stored only as a one-way hash, so Newsoft cannot show a key again. Create a new one if a key is lost.</p>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Reset your password · Guard Eye{% endblock %}
+{% block content %}
+<section class="stack narrow-page">
+<h1>Reset your password</h1>
+<p class="lead">Enter the email you registered with. A link to choose a new password will be sent to it.</p>
+<form class="stack" method="post">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <label>Email <input id="email" type="email" name="email" required autocomplete="username"></label>
+  <button type="submit">Send the reset link</button>
+</form>
+<p class="mute"><a href="{{ url_for('login') }}">Back to sign in</a></p>
+</section>
+{% endblock %}

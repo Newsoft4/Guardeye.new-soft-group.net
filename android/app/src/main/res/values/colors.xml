@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Newsoft brand teal, taken from the company letterhead. -->
+    <color name="guardfraud247_blue">#1B7C80</color>
+    <color name="ic_launcher_background">#248F93</color>
+    <color name="guardfraud247_alert">#B3261E</color>
+</resources>

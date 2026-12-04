@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}API guide · Guard Eye{% endblock %}
+{% block content %}
+<h1>API guide</h1>
+<p class="lead">Two calls. Both need an API key and an active subscription.</p>
+
+<div class="card">
+  <h2>Authentication</h2>
+  <p>Send your key in the <code>Authorization</code> header on every call.</p>
+  <pre>Authorization: Bearer gf247_your_key</pre>
+  <p class="mute">Responses: <code>401</code> unknown or revoked key, <code>402</code> subscription not active, <code>429</code> rate limit reached.</p>
+</div>
+
+<div class="card">
+  <h2>Check one app</h2>
+  <p>Ask whether a package is on the risk list. Add <code>cert</code>, the SHA-256 fingerprint of the app's signing certificate, to also check it against the genuine publisher.</p>
+  <pre>curl -H "Authorization: Bearer gf247_your_key" \
+  "{{ base }}/api/v1/check?package=com.anydesk.anydeskandroid"</pre>
+  <pre>{
+  "package": "com.anydesk.anydeskandroid",
+  "list_version": 1,
+  "risky": {"listed": true, "name": "AnyDesk", "category": "remote_control", "severity": "high", "block": true},
+  "genuine": {"listed": false, "signature_match": null}
+}</pre>
+  <p class="mute"><code>signature_match</code> is <code>true</code> or <code>false</code> only when the package is on the genuine-app list and you sent <code>cert</code>; otherwise it is <code>null</code>.</p>
+</div>
+
+<div class="card">
+  <h2>Download the whole list</h2>
+  <pre>curl -H "Authorization: Bearer gf247_your_key" "{{ base }}/api/v1/risklist"</pre>
+  <p>The response carries the parsed entries, plus <code>signed_document</code> and <code>signature</code>. The signature is ECDSA P-256 with SHA-256 over the exact bytes of <code>signed_document</code>. Verify it with Newsoft's public key before trusting the list.</p>
+</div>
+
+<div class="card">
+  <h2>Not yet available</h2>
+  <p>A check that confirms a specific customer's phone is safe before a transaction is planned for a later phase. It needs the customer's consent and a link between your app and Guard Eye on the phone.</p>
+</div>
+{% endblock %}

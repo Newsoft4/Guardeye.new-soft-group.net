@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Choose a new password · Guard Eye{% endblock %}
+{% block content %}
+<section class="stack narrow-page">
+<h1>Choose a new password</h1>
+<form class="stack" method="post">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <label>New password (at least 12 characters) <input id="password" type="password" name="password" required minlength="12" autocomplete="new-password"></label>
+  <button type="submit">Change password</button>
+</form>
+</section>
+{% endblock %}

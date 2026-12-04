@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guard Eye Live Demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: three working columns (pick an attack, watch the phone, read what Guard Eye did), coverage table below */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --sunk:#e8ecf2; --line:#d3dae4;
+  --fg:#12202f; --mute:#566579;
+  --accent:#0b5c8a; --accent-fg:#ffffff;
+  --ok:#17794b; --ok-bg:#dff3e8; --warn:#8f5a00; --warn-bg:#fbeccb; --bad:#b3261e; --bad-bg:#fbe1de; --bad-solid:#b3261e;
+  --none:#566579; --none-bg:#e3e7ee;
+  --bezel:#12202f; --black:#05080c;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0d151e; --surface:#16212d; --sunk:#1e2c3a; --line:#2d3e50;
+  --fg:#e6edf5; --mute:#9aabbd;
+  --accent:#6bbcec; --accent-fg:#06202f;
+  --ok:#62d39a; --ok-bg:#123524; --warn:#f0c064; --warn-bg:#3a2c0c; --bad:#ff9a92; --bad-bg:#431a17; --bad-solid:#c23a31;
+  --none:#9aabbd; --none-bg:#243240;
+  --bezel:#030609; --black:#000000; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0d151e; --surface:#16212d; --sunk:#1e2c3a; --line:#2d3e50;
+  --fg:#e6edf5; --mute:#9aabbd;
+  --accent:#6bbcec; --accent-fg:#06202f;
+  --ok:#62d39a; --ok-bg:#123524; --warn:#f0c064; --warn-bg:#3a2c0c; --bad:#ff9a92; --bad-bg:#431a17; --bad-solid:#c23a31;
+  --none:#9aabbd; --none-bg:#243240;
+  --bezel:#030609; --black:#000000; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;padding-inline:16px;padding-block:28px 48px}
+.wrap{max-width:1160px;margin-inline:auto;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3,h4,p{margin:0}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,4.4vw,40px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.01em}
+.lab{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+header{display:flex;flex-direction:column;gap:10px}
+header p{max-width:66ch;color:var(--mute)}
+.sim{align-self:flex-start;font-family:var(--mono);font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--mute)}
+
+.stage{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.15fr);gap:28px;align-items:start}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+@media (max-width:980px){.stage{grid-template-columns:minmax(0,1fr)}.phonecol{justify-self:center}}
+
+/* scenario buttons */
+.sc{display:flex;flex-direction:column;gap:8px}
+.sc button{font:inherit;color:inherit;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 12px;cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.sc button:hover{border-color:var(--accent)}
+.sc button:focus-visible,.again:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sc button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.sc b{display:block;font-weight:600;font-size:14.5px;line-height:1.3}
+.sc small{color:var(--mute);font-size:12.5px}
+.pill{flex:none;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.p-blocked{background:var(--ok-bg);color:var(--ok)} .p-alert{background:var(--warn-bg);color:var(--warn)} .p-none{background:var(--none-bg);color:var(--none)}
+
+/* phone */
+.phone{width:286px;max-width:100%;background:var(--bezel);border-radius:34px;padding:9px;box-shadow:0 18px 40px -22px rgba(0,0,0,.55)}
+.scr{position:relative;background:var(--bg);border-radius:26px;overflow:hidden;aspect-ratio:9/18.6;display:flex;flex-direction:column;font-size:12.5px}
+.sb{display:flex;justify-content:space-between;padding:8px 16px 4px;font-family:var(--mono);font-size:10.5px;color:var(--mute)}
+#app{flex:1;display:flex;flex-direction:column;gap:9px;padding:6px 12px 12px;min-height:0}
+.gh{font-family:var(--display);font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:baseline}
+.gh span{font-family:var(--body);font-weight:400;font-size:11px;color:var(--mute)}
+.stat{display:flex;gap:10px;align-items:center;border-radius:14px;padding:11px}
+.stat.ok{background:var(--ok-bg);color:var(--ok)} .stat.warn{background:var(--warn-bg);color:var(--warn)} .stat.bad{background:var(--bad-bg);color:var(--bad)}
+.ring{flex:none;width:46px;height:46px;border-radius:50%;border:3px solid currentColor;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.stat b{display:block;font-size:14px;line-height:1.2}.stat small{font-size:11px;color:var(--fg)}
+.row{display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.tog{width:32px;height:18px;border-radius:99px;background:var(--line);position:relative}
+.tog::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--surface)}
+.tog.on{background:var(--ok)}.tog.on::after{left:16px}
+.panic{background:var(--bad-solid);color:#fff;border-radius:10px;padding:8px 10px;font-weight:600;text-align:center}
+.mini{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--mute);font-size:11.5px}
+.mini b{color:var(--fg);display:block;font-size:12px}
+.vi{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.bub{max-width:80%;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 9px}
+.bub.me{align-self:flex-end;background:var(--sunk)}
+.steps3{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.timer{font-family:var(--mono);font-size:30px;font-weight:500;font-variant-numeric:tabular-nums;text-align:center}
+
+#ov{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column}
+.full{flex:1;background:var(--bad-solid);color:#fff;padding:34px 16px 14px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;justify-content:center}
+.full h4{font-family:var(--display);font-size:19px;line-height:1.15;text-wrap:balance}
+.full .ic{width:44px;height:44px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;font-weight:700;font-size:24px}
+.full .b1{background:#fff;color:#8f1d17;font-weight:600;border-radius:99px;padding:8px 20px}
+.full .b2{font-size:11px;text-decoration:underline;opacity:.9}
+.full .call{font-family:var(--mono);font-size:10.5px;opacity:.9}
+.wait{flex:1;background:var(--surface);padding:34px 16px 14px;display:flex;flex-direction:column;gap:12px;justify-content:center;text-align:center}
+.wait h4{font-family:var(--display);font-size:17px}
+.wait p{color:var(--mute);font-size:12px}
+.wait .scamline{background:var(--bad-bg);color:var(--bad);border-radius:10px;padding:8px;font-weight:600;font-size:12px}
+.notif{margin:26px 8px 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 10px 24px -12px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:5px}
+.notif .from{font-size:10.5px;color:var(--mute);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.notif b{font-size:13px;line-height:1.25}.notif p{font-size:11.5px;color:var(--mute)}
+.notif .act{align-self:flex-start;background:var(--accent);color:var(--accent-fg);border-radius:99px;padding:4px 12px;font-weight:600;font-size:11.5px}
+.shot{margin:auto 12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+.shot i{flex:none;width:38px;height:62px;border-radius:5px;background:var(--black);border:1px solid var(--line)}
+.shot i.real{background:linear-gradient(var(--sunk) 0 30%,var(--surface) 30% 55%,var(--sunk) 55% 100%)}
+.shot b{display:block;font-size:12px}.shot span{font-size:11px;color:var(--mute)}
+@media (prefers-reduced-motion:no-preference){
+  .notif,.shot{animation:drop .35s ease-out both}
+  .full,.wait{animation:fade .25s ease-out both}
+  .tl li{animation:fade .4s ease-out both}
+  .tl li:nth-child(2){animation-delay:.5s}.tl li:nth-child(3){animation-delay:1s}.tl li:nth-child(4){animation-delay:1.5s}
+}
+@keyframes drop{from{transform:translateY(-14px);opacity:0}}
+@keyframes fade{from{opacity:0}}
+
+/* results */
+.verdict{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.verdict h2{min-width:0}
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:baseline}
+.tl .k{font-family:var(--mono);font-size:11.5px;font-weight:500;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.fp{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.fp dl{margin:0;display:grid;grid-template-columns:minmax(96px,auto) minmax(0,1fr);gap:5px 14px;font-size:13px}
+.fp dt{color:var(--mute)}.fp dd{margin:0;font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
+.fp .note{font-size:12.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:9px}
+.again{align-self:flex-start;font:inherit;font-size:13px;font-weight:600;color:var(--accent);background:none;border:1px solid var(--line);border-radius:99px;padding:5px 14px;cursor:pointer}
+
+.tw{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);font-weight:600}
+tr:last-child td{border-bottom:0}
+footer{color:var(--mute);font-size:13px;max-width:70ch}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="/portal">Back to the portal</a>
+    <span class="sim">Simulation with sample data</span>
+    <h1>How Guard Eye protects a phone</h1>
+    <p>Pick an attack on the left. The phone shows what the owner would see, and the right side shows what Guard Eye does behind the screen and the footprint it records.</p>
+  </header>
+
+  <section class="stage">
+    <div class="col">
+      <span class="lab">1 · Try an attack</span>
+      <div class="sc" id="sc"></div>
+    </div>
+
+    <div class="col phonecol">
+      <span class="lab">2 · What the owner sees</span>
+      <div class="phone"><div class="scr">
+        <div class="sb"><span id="clk">14:32</span><span id="sbr">VPN · 4G · 81%</span></div>
+        <div id="app"></div>
+        <div id="ov"></div>
+      </div></div>
+    </div>
+
+    <div class="col" aria-live="polite">
+      <span class="lab">3 · What Guard Eye did</span>
+      <div class="verdict"><span class="pill" id="vp"></span><h2 id="vt"></h2></div>
+      <ol class="tl" id="tl"></ol>
+      <div class="fp">
+        <span class="lab">Incident footprint</span>
+        <dl id="fp"></dl>
+        <p class="note" id="fpn"></p>
+      </div>
+      <button class="again" id="again" type="button">Replay this attack</button>
+    </div>
+  </section>
+
+  <section class="col">
+    <h2>What Guard Eye covers</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Threat</th><th>Guard Eye's response</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Known remote-control apps</td><td>Firewall cuts their internet connection</td><td><span class="pill p-blocked">Blocked</span></td></tr>
+        <tr><td>Screenshot or recording of the vault</td><td>Android prevents it inside Guard Eye's own screens</td><td><span class="pill p-blocked">Blocked</span></td></tr>
+        <tr><td>Any remote session, listed or not</td><td>Panic lockdown cuts internet for every app</td><td><span class="pill p-blocked">Blocked</span></td></tr>
+        <tr><td>Fake banking or payment app</td><td>Signature check against the genuine publisher</td><td><span class="pill p-alert">Alert</span></td></tr>
+        <tr><td>App given power to read the screen</td><td>Warning that names the app</td><td><span class="pill p-alert">Alert</span></td></tr>
+        <tr><td>An app records a call without consent</td><td>Warning when recording starts during a call, naming the apps able to record</td><td><span class="pill p-alert">Alert</span></td></tr>
+        <tr><td>The other person or the network records the call</td><td>Not visible from this phone</td><td><span class="pill p-none">Not covered</span></td></tr>
+        <tr><td>Call from a number other users reported</td><td>Warning before you answer, from scrambled numbers only</td><td><span class="pill p-alert">Alert</span></td></tr>
+        <tr><td>You realise you have been scammed</td><td>Recovery mode: lockdown, remove, report, call</td><td><span class="pill p-blocked">Blocked</span></td></tr>
+        <tr><td>USB or wireless debugging switched on</td><td>Warning with a link to switch it off</td><td><span class="pill p-alert">Alert</span></td></tr>
+        <tr><td>Screenshot inside another app</td><td>No Play Store app can control this</td><td><span class="pill p-none">Not covered</span></td></tr>
+        <tr><td>Photo of the screen from a second device</td><td>Nothing software can do</td><td><span class="pill p-none">Not covered</span></td></tr>
+      </tbody>
+    </table></div>
+    <footer>Developed by Newsoft International Ltd, UK; marketed by Newsoft Plc, Nigeria. This page is a demonstration of the design in the Guard Eye product specification. App names in the scenarios are examples, addresses are reserved test addresses, and Sample Bank is fictional. Newsoft.</footer>
+  </section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const home=(lvl,score,head,sub,last,shield=true)=>`
+  <div class="gh">Guard Eye <span>All checks on this phone</span></div>
+  <div class="stat ${lvl}"><div class="ring">${score}</div><div><b>${head}</b><small>${sub}</small></div></div>
+  <div class="row"><span>Remote-access shield</span><span class="tog ${shield?'on':''}"></span></div>
+  <div class="panic">Panic lockdown</div>
+  <div class="mini"><b>Latest alert</b>${last}</div>`;
+const notif=(t,p,a)=>`<div class="notif"><span class="from">Guard Eye · now</span><b>${t}</b><p>${p}</p><span class="act">${a}</span></div>`;
+
+const S=[
+ {id:'scam',t:'Scam caller asks you to install AnyDesk',s:'While you are on a phone call',r:'blocked',v:'Remote session blocked',
+  app:home('ok',88,'Protected','1 remote-control app blocked','AnyDesk installed during a call'),
+  ov:`<div class="full"><div class="ic">!</div><h4>Is someone on this call asking you to do this?</h4><p>Banks and government offices never ask for this. End the call.</p><span class="b1">End the call</span><span class="b2">Continue anyway (10-minute wait)</span><span class="call">On call · 04:12</span></div>`,
+  steps:[['Detect','A call is in progress and a remote-control app has just been installed.'],['Warn','A full-screen scam warning covers the screen within 5 seconds.'],['Block','The Shield firewall drops every connection the app tries to open, so no remote session can start.'],['Record','The attempt is saved to the footprint, ready to export as a PDF for the bank or the police.']],
+  fp:[['Event','Remote-control app installed during a call'],['App','AnyDesk (com.anydesk.anydeskandroid)'],['Installed from','Google Play'],['Destination','203.0.113.48 : 443 (TCP)'],['Server location','Germany, Frankfurt (approximate)'],['Network','Example Hosting GmbH'],['Attempts','14 blocked'],['Action','Blocked by Shield; scam warning shown']],
+  note:'The location is that of the server the app tried to reach. It is often the tool vendor\u2019s relay server, not the person behind the attempt. The vendor holds the records that identify the remote party.'},
+ {id:'acc',t:'An app is given power to read your screen',s:'Accessibility access switched on',r:'alert',v:'Owner alerted',
+  app:home('warn',64,'Check needed','1 app can read your screen','Accessibility access given to Fast Cleaner'),
+  ov:notif('Fast Cleaner can now read your screen','It can see everything you type, including passwords and OTPs. Remove this access if you did not intend it.','Remove access'),
+  steps:[['Detect','Guard Eye sees a new accessibility service switched on for an app that is not marked as trusted.'],['Alert','A high-priority notification with sound names the app and what it can now see.'],['Guide','One tap opens the exact Android settings page to switch the access off.'],['Record','The event is saved to the 90-day alert log.']],
+  fp:[['Event','Accessibility access granted'],['App','Fast Cleaner (com.example.fastcleaner)'],['Installed from','Outside Google Play (file download)'],['Access held','Accessibility, draw over other apps'],['Destination','None recorded (app not on the block list)'],['Action','Owner alerted']],
+  note:'Android does not let one app remove another app\u2019s permission, so Guard Eye alerts and guides. The owner makes the change.'},
+ {id:'fake',t:'A fake banking app is on the phone',s:'Looks like the real one, signed by someone else',r:'alert',v:'Fake app flagged',
+  app:home('bad',35,'At risk','1 fake app found','Sample Bank app is not genuine'),
+  ov:notif('This Sample Bank app is not genuine','Its digital signature does not match the real publisher. Do not sign in. Remove it now.','Remove app'),
+  steps:[['Detect','The app\u2019s package matches a listed bank app, but its signing certificate does not match the bank\u2019s.'],['Alert','A high-severity warning tells the owner not to sign in.'],['Guide','The Remove button opens Android\u2019s uninstall confirmation.'],['Record','Both signatures are saved as evidence.']],
+  fp:[['Event','Signature mismatch on a listed app'],['App','Sample Bank (com.example.samplebank)'],['Installed from','Outside Google Play (link in SMS)'],['Expected signature','SHA-256 4A:9F:\u2026:C2:17'],['Found signature','SHA-256 E0:31:\u2026:7B:9D'],['Action','Owner alerted; removal offered']],
+  note:'The detector covers only apps on its genuine-app list. The app shows which ones are covered.'},
+ {id:'vault',t:'Someone screenshots your private vault',s:'Screenshot or screen recording inside Guard Eye',r:'blocked',v:'Screenshot blocked',
+  app:`<div class="gh">Vault <span>Unlocked</span></div><div class="vi">Passport scan.pdf</div><div class="vi">Bank details (note)</div><div class="vi">Land title photo.jpg</div><div class="vi">Recovery codes (note)</div>`,
+  ov:`<div class="shot"><i></i><div><b>Screenshot is black</b><span>Vault screens cannot be captured, recorded or cast.</span></div></div>`,
+  steps:[['Protect','Every vault screen is marked secure, so Android refuses to capture it.'],['Block','The saved screenshot is a black image. Recording and casting show black too.'],['Hide','The recent-apps preview of the vault is blank.'],['Record','Where Android reports the attempt, its time is added to the log.']],
+  fp:[['Event','Capture attempt on a vault screen'],['Screen','Vault \u2022 document list'],['Remote party','None (capture was made on this phone)'],['Result','Black image saved'],['Action','Blocked by Android secure window']],
+  note:'A screenshot taken on the phone itself has no remote party, so there is no location to record.'},
+ {id:'callrec',t:'An app records your call without consent',s:'Recording starts while you are on a call',r:'alert',v:'Call recording detected',
+  app:home('warn',61,'Check needed','Recording detected during a call','This call is being recorded without your consent'),
+  ov:notif('This call is being recorded without your consent','An app started recording while you are on a call. Apps on this phone that can record calls: Call Saver. End the call if you did not consent.','End the call'),
+  steps:[['Detect','Android reports that an audio recording has started while a call is in progress. Guard Eye records nothing itself, so the recording is someone else\u2019s.'],['Alert','A high-priority notification says the call is being recorded without your consent and names the apps able to record calls.'],['Guide','One tap ends the call; another opens the setting that takes the microphone away from the app.'],['Record','The time, the call and the capable apps are saved to the footprint as evidence.']],
+  fp:[['Event','Recording started during a call'],['Apps able to record calls','Call Saver (com.example.callsaver)'],['Installed from','Outside Google Play'],['Remote party','Not visible from this phone'],['Action','Owner alerted; end-call offered']],
+  note:'Recording by the other person, their phone, a call centre or the network cannot be seen from this phone, and Guard Eye says so. Consent law differs by country; the app gives no legal advice.'},
+ {id:'off',t:'You are told to switch the Shield off',s:'A caller says it is "blocking the refund"',r:'blocked',v:'Delayed by 10 minutes',
+  app:home('ok',92,'Protected','Shield on','Request to switch Shield off'),
+  ov:`<div class="wait"><h4>Shield stays on for</h4><div class="timer" id="cd">10:00</div><p>You confirmed with your fingerprint. The Shield switches off when the wait ends.</p><div class="scamline">If someone on a call asked you to do this, it is a scam.</div></div>`,
+  steps:[['Confirm','Switching the Shield off needs the owner\u2019s fingerprint or PIN.'],['Delay','A 10-minute wait starts. Fraud depends on speed and the wait breaks it.'],['Warn','The wait screen states plainly that a caller asking for this is a scam.'],['Record','The request is saved to the alert log.']],
+  fp:[['Event','Request to switch Shield off'],['Confirmed by','Fingerprint'],['Wait','10 minutes'],['Shield status','On until the wait ends'],['Action','Delayed; owner warned']],
+  note:'The length of the wait is one of the open decisions in the specification.'},
+ {id:'panic',t:'You press Panic lockdown',s:'You suspect someone is inside the phone',r:'blocked',v:'All app internet cut',
+  app:`<div class="gh">Lockdown on <span>Calls and SMS still work</span></div><div class="stat bad"><div class="ring">!</div><div><b>Internet cut for every app</b><small>Ends in 15:00, or with your PIN</small></div></div><div class="mini"><b>Do these three things now</b><ol class="steps3"><li>Remove any app you did not install yourself.</li><li>Call your bank on its official number.</li><li>Change passwords from another device.</li></ol></div>`,
+  ov:'',
+  steps:[['Cut','Guard Eye\u2019s firewall drops internet traffic for every app within 5 seconds.'],['Stop','Any remote session ends, even from a tool that is not yet on the risk list.'],['Guide','The screen shows three steps to take while locked down.'],['Record','The lockdown and its duration are saved to the alert log.']],
+  fp:[['Event','Panic lockdown started by owner'],['Duration','15 minutes'],['Apps cut off','All'],['Calls and SMS','Working'],['Ends early with','Fingerprint or PIN']],
+  note:'Lockdown uses the same firewall as the Shield, so it cannot run beside another VPN.'},
+ {id:'caller',t:'A reported scam number calls you',s:'Before you even answer',r:'alert',v:'Caller flagged by the community',
+  app:home('ok',90,'Protected','Shield on','Incoming call from a reported number'),
+  ov:notif('This caller has been reported','37 Guard Eye users reported this number for scam calls. Do not install anything or share a code during this call.','Report this caller'),
+  steps:[['Hash','The number is scrambled on the phone (SHA-256). Only the scramble is ever compared or sent.'],['Match','It matches an entry on the shared warning list, downloaded daily and checked offline.'],['Warn','A warning shows before the call is answered. The call is labelled, never blocked.'],['Grow','After a scam call, one tap on “Report this caller” adds to the count for everyone else.']],
+  fp:[['Event','Incoming call from a reported number'],['Caller','Scrambled on the phone; not stored'],['Community reports','37'],['Countries','NG, GH'],['Action','Owner warned before answering']],
+  note:'Newsoft stores counts against scrambled numbers only. It cannot turn a scramble back into a number, and never learns who called whom.'},
+ {id:'recover',t:'You press “I think I have been scammed”',s:'Recovery mode, four steps, all offline',r:'blocked',v:'Recovery mode started',
+  app:`<div class="gh">Recovery mode <span>Works offline</span></div><div class="stat bad"><div class="ring">1</div><div><b>Lockdown on</b><small>Every app’s internet cut for 30 min</small></div></div><div class="mini"><b>2. Installed in the last 48 hours</b>Support Helper · not from Google Play<br><span style="color:var(--accent);font-weight:600">Remove</span></div><div class="mini"><b>3. Keep the evidence</b>Incident report PDF created</div><div class="mini"><b>4. Call for help</b>Nigeria emergency 112 · Your bank’s fraud line</div>`,
+  ov:'',
+  steps:[['Cut','Lockdown starts at once: no app can reach the internet, calls and SMS still work.'],['Show','Every app installed in the last 48 hours is listed, with where it came from and a Remove button.'],['Keep','The incident report PDF is written with the blocked connections, alerts and those apps.'],['Call','The emergency number and the bank’s published fraud line are one tap away. Never the number the scammer gave.']],
+  fp:[['Event','Recovery mode started by owner'],['Lockdown','30 minutes'],['Apps installed in 48 h','1 (Support Helper, outside Google Play)'],['Report','Incident PDF written'],['Helplines','From the signed daily update']],
+  note:'Victims usually find out too late. Recovery mode is built for that moment and needs no internet, because the first step cuts it.'},
+ {id:'other',t:'A screenshot is taken inside a chat app',s:'Another app, not Guard Eye',r:'none',v:'Not covered',
+  app:`<div class="gh">Chat app <span>Not Guard Eye</span></div><div class="bub">Please send the account number</div><div class="bub me">0123 456 789</div><div class="bub">Received, thank you</div>`,
+  ov:`<div class="shot"><i class="real"></i><div><b>Screenshot saved</b><span>Guard Eye cannot see or stop this.</span></div></div>`,
+  steps:[['Limit','Android keeps every app separate. Guard Eye cannot reach inside another app.'],['Result','The screenshot succeeds and Guard Eye receives no signal that it happened.'],['Instead','Sensitive notes and documents belong in the vault, where capture is blocked.'],['Honesty','The store listing must not claim to block this.']],
+  fp:[['Event','None recorded'],['Reason','Android gives Guard Eye no signal'],['Action','None']],
+  note:'Only the chat app\u2019s own developer can block screenshots of its screens.'}
+];
+const PL={blocked:['Blocked','p-blocked'],alert:['Alert','p-alert'],none:['Not covered','p-none']};
+let cur=0,tick=null;
+
+$('sc').innerHTML=S.map((s,i)=>`<button type="button" id="sc-${s.id}" data-i="${i}" aria-pressed="false"><span><b>${s.t}</b><small>${s.s}</small></span><span class="pill ${PL[s.r][1]}">${PL[s.r][0]}</span></button>`).join('');
+
+function run(i){
+  cur=i; const s=S[i]; clearInterval(tick);
+  document.querySelectorAll('#sc button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  const now=new Date(), hm=now.toTimeString().slice(0,5);
+  $('clk').textContent=hm;
+  $('sbr').textContent=(s.id==='panic'?'Locked':'VPN')+' \u00b7 4G \u00b7 81%';
+  $('app').innerHTML=s.app; $('ov').innerHTML=s.ov;
+  $('vp').className='pill '+PL[s.r][1]; $('vp').textContent=PL[s.r][0]; $('vt').textContent=s.v;
+  $('tl').innerHTML=s.steps.map(x=>`<li><span class="k">${x[0]}</span><span>${x[1]}</span></li>`).join('');
+  const rows=[['Time',now.toISOString().slice(0,10)+' '+now.toTimeString().slice(0,8)],...s.fp];
+  $('fp').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
+  $('fpn').textContent=s.note;
+  const cd=$('cd');
+  if(cd){let t=600;tick=setInterval(()=>{t=Math.max(0,t-1);const c=$('cd');if(!c){clearInterval(tick);return}c.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')},1000)}
+}
+$('sc').addEventListener('click',e=>{const b=e.target.closest('button');if(b)run(+b.dataset.i)});
+$('again').addEventListener('click',()=>run(cur));
+run(0);
+</script>
+</body>
+</html>

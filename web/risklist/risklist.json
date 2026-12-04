@@ -1,0 +1,188 @@
+{
+  "version": 3,
+  "issued": "2026-10-16",
+  "note": "Starter list. Every entry must be confirmed on a real device before public release.",
+  "risky": [
+    {
+      "package": "com.anydesk.anydeskandroid",
+      "name": "AnyDesk",
+      "category": "remote_control",
+      "severity": "high",
+      "block": true,
+      "cert_sha256": null,
+      "reason": {
+        "en": "This app lets another person see and control your phone.",
+        "fr": "Cette application permet à une autre personne de voir et de contrôler votre téléphone."
+      }
+    },
+    {
+      "package": "com.anydesk.adcontrol.ad1",
+      "name": "AnyDesk control plugin",
+      "category": "remote_control",
+      "severity": "high",
+      "block": true,
+      "cert_sha256": null,
+      "reason": {
+        "en": "This add-on lets AnyDesk control your phone, not only view it."
+      }
+    },
+    {
+      "package": "com.teamviewer.quicksupport.market",
+      "name": "TeamViewer QuickSupport",
+      "category": "remote_control",
+      "severity": "high",
+      "block": true,
+      "cert_sha256": null,
+      "reason": {
+        "en": "This app lets another person see and control your phone.",
+        "fr": "Cette application permet à une autre personne de voir et de contrôler votre téléphone."
+      }
+    },
+    {
+      "package": "com.teamviewer.host.market",
+      "name": "TeamViewer Host",
+      "category": "remote_control",
+      "severity": "high",
+      "block": true,
+      "cert_sha256": null,
+      "reason": {
+        "en": "This app lets another person connect to your phone at any time, even when you are not using it."
+      }
+    },
+    {
+      "package": "com.teamviewer.teamviewer.market.mobile",
+      "name": "TeamViewer Remote Control",
+      "category": "remote_control",
+      "severity": "medium",
+      "block": false,
+      "cert_sha256": null,
+      "reason": {
+        "en": "This app controls other devices. It is listed so you know it is installed."
+      }
+    },
+    {
+      "package": "com.carriez.flutter_hbb",
+      "name": "RustDesk",
+      "category": "remote_control",
+      "severity": "high",
+      "block": true,
+      "cert_sha256": null,
+      "reason": {
+        "en": "This app lets another person see and control your phone."
+      }
+    },
+    {
+      "package": "com.sand.airdroid",
+      "name": "AirDroid",
+      "category": "remote_control",
+      "severity": "high",
+      "block": true,
+      "cert_sha256": null,
+      "reason": {
+        "en": "This app lets another device read your files, messages and screen."
+      }
+    },
+    {
+      "package": "com.sand.airsos",
+      "name": "AirDroid Remote Support",
+      "category": "remote_control",
+      "severity": "high",
+      "block": true,
+      "cert_sha256": null,
+      "reason": {
+        "en": "This app lets another person see and control your phone."
+      }
+    },
+    {
+      "package": "com.sand.airmirror",
+      "name": "AirMirror",
+      "category": "remote_control",
+      "severity": "medium",
+      "block": false,
+      "cert_sha256": null,
+      "reason": {
+        "en": "This app controls other devices. It is listed so you know it is installed."
+      }
+    },
+    {
+      "package": "com.google.chromeremotedesktop",
+      "name": "Chrome Remote Desktop",
+      "category": "remote_control",
+      "severity": "medium",
+      "block": false,
+      "cert_sha256": null,
+      "reason": {
+        "en": "This app controls other computers. It is listed so you know it is installed."
+      }
+    },
+    {
+      "package": "com.splashtop.sos",
+      "name": "Splashtop SOS",
+      "category": "remote_control",
+      "severity": "high",
+      "block": true,
+      "cert_sha256": null,
+      "reason": {
+        "en": "This app lets a support agent see and control your phone."
+      }
+    },
+    {
+      "package": "com.koushikdutta.vysor",
+      "name": "Vysor",
+      "category": "screen_mirroring",
+      "severity": "medium",
+      "block": true,
+      "cert_sha256": null,
+      "reason": {
+        "en": "This app shows and controls your phone screen from a computer."
+      }
+    },
+    {
+      "package": "com.apowersoft.mirror",
+      "name": "ApowerMirror",
+      "category": "screen_mirroring",
+      "severity": "medium",
+      "block": true,
+      "cert_sha256": null,
+      "reason": {
+        "en": "This app shows your phone screen on another device."
+      }
+    },
+    {
+      "package": "com.appstar.callrecorder",
+      "name": "Automatic Call Recorder",
+      "category": "call_recorder",
+      "severity": "medium",
+      "block": false,
+      "cert_sha256": null,
+      "reason": {
+        "en": "This app records phone calls. It is a warning, not a block: remove it if you did not install it yourself.",
+        "fr": "Cette application enregistre les appels téléphoniques. Avertissement, pas de blocage : supprimez-la si vous ne l'avez pas installée vous-même."
+      }
+    },
+    {
+      "package": "com.nll.cb",
+      "name": "ACR Phone",
+      "category": "call_recorder",
+      "severity": "medium",
+      "block": false,
+      "cert_sha256": null,
+      "reason": {
+        "en": "This app records phone calls. It is a warning, not a block: remove it if you did not install it yourself.",
+        "fr": "Cette application enregistre les appels téléphoniques. Avertissement, pas de blocage : supprimez-la si vous ne l'avez pas installée vous-même."
+      }
+    }
+  ],
+  "genuine": [],
+  "helplines": {
+    "note": "Shown by Recovery mode. Newsoft fills in each bank's published fraud line before release; numbers must be verified against the bank's own website.",
+    "emergency": [
+      {
+        "country": "NG",
+        "name": "Nigeria emergency services",
+        "number": "112"
+      }
+    ],
+    "banks": []
+  }
+}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ "Page not found" if code == 404 else "That did not work" }}</h1>
+<p>{{ message }}</p>
+<p><a class="button quiet" href="{{ url_for('landing') }}">Back to the start</a></p>
+{% endblock %}
