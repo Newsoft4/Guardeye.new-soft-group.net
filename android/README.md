@@ -10,8 +10,7 @@ Steps for the developer, once:
 
        python3 tools/rename_to_guardeye.py /path/to/guardfraud247
 
-   It renames the app to **Guard Eye** in every string, document and build file, changes the access-code
-   prefixes (GEY-, GEJ-, gey_), the settings prefix (GUARDEYE_), copies the new launcher icon in, and leaves
+   It renames the app to **Guard Eye** in every string, document and build file, changes the settings prefix (GUARDEYE_), copies the new launcher icon in, and leaves
    the package name `com.newsoftplc.guardfraud247` alone so existing test installs still upgrade.
    Add `--package` to also rename the package to `com.newsoftplc.guardeye` (new app identity; do this only
    before the first Play release).

@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """Renames the GuardFraud247 source tree to Guard Eye.
 
-    python3 tools/rename_to_guardeye.py /path/to/guardfraud247 [--package]
+    python3 tools/rename_to_guardeye.py /path/to/guardfraud247 [--package] [--codes]
 
 What it changes, in every text file (Kotlin, Swift, Python, Markdown, HTML, JSON, XML, Gradle, YAML, CSS, JS, TOML, plist):
   GuardFraud247 / Guardfraud247 / GUARDFRAUD247 (word)  ->  Guard Eye            (display name everywhere)
   GUARDFRAUD247_ (settings / env prefix)                 ->  GUARDEYE_
   guardfraud247ListKey (gradle property)                 ->  guardeyeListKey
-  GFD- / GFJ- (access and join code prefixes)            ->  GEY- / GEJ-
-  gf247_ (API key prefix)                                ->  gey_
+  with --codes only: GFD-/GFJ-/gf247_ code prefixes      ->  GEY-/GEJ-/gey_ (the live portal still issues GFD codes; leave this off unless the portal changes too)
   Guardfraud247-*.pdf / *.md document names              ->  GuardEye-*
   new-soft-group.net/privacy                             ->  guardeye.new-soft-group.net/privacy
 Then it copies the new launcher icon from this repository's brand/ folder into the app.
@@ -21,6 +20,7 @@ if len(sys.argv) < 2:
     sys.exit(__doc__)
 root = pathlib.Path(sys.argv[1]).resolve()
 do_package = '--package' in sys.argv
+do_codes = '--codes' in sys.argv
 here = pathlib.Path(__file__).resolve().parent.parent
 EXTS = {'.kt', '.kts', '.swift', '.py', '.md', '.html', '.json', '.xml', '.gradle', '.yml', '.yaml', '.css', '.js',
         '.toml', '.plist', '.txt', '.sh', '.svg', '.cfg', '.ini', '.pro', '.properties'}
@@ -29,16 +29,15 @@ SKIP_DIRS = {'.git', 'build', '.gradle', 'node_modules', '__pycache__'}
 RULES = [
     (re.compile(r'GUARDFRAUD247_'), 'GUARDEYE_'),
     (re.compile(r'guardfraud247ListKey'), 'guardeyeListKey'),
-    (re.compile(r'\bGFD-'), 'GEY-'),
-    (re.compile(r'\bGFJ-'), 'GEJ-'),
-    (re.compile(r'\("GFD", ?"GFJ"\)'), '("GEY", "GEJ")'),
-    (re.compile(r'\bgf247_'), 'gey_'),
     (re.compile(r'Guardfraud247-'), 'GuardEye-'),
     (re.compile(r'GuardFraud247-'), 'GuardEye-'),
     (re.compile(r"(?<![A-Za-z0-9_])(GuardFraud247|Guardfraud247|GUARDFRAUD247)'s"), "Guard Eye's"),
     (re.compile(r'(?<![A-Za-z0-9_])(GuardFraud247|Guardfraud247|GUARDFRAUD247)(?![A-Za-z0-9_])'), 'Guard Eye'),
     (re.compile(r'(?<![a-z.])new-soft-group\.net/privacy'), 'guardeye.new-soft-group.net/privacy'),
 ]
+if do_codes:
+    RULES[0:0] = [(re.compile(r'\bGFD-'), 'GEY-'), (re.compile(r'\bGFJ-'), 'GEJ-'),
+                  (re.compile(r'\("GFD", ?"GFJ"\)'), '("GEY", "GEJ")'), (re.compile(r'\bgf247_'), 'gey_')]
 if do_package:
     RULES.insert(0, (re.compile(r'com\.newsoftplc\.guardfraud247'), 'com.newsoftplc.guardeye'))
 
