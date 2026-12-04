@@ -93,6 +93,19 @@ jobs:
         uses: actions/upload-artifact@v4
         with: { name: guardeye-debug-apk, path: android/app/build/outputs/apk/debug/*.apk }
 
+      - name: Publish the test build (debug APK) as a pre-release
+        if: steps.src.outputs.present == 'true' && steps.rel.outputs.is != 'true' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: test-build
+          name: Guard Eye test build (latest main)
+          prerelease: true
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          body: |
+            Debug build of the latest source on main, for testers only. Signed with the Android debug key,
+            so it cannot update a copy installed from the signed release and must be uninstalled first.
+            The signed public release is under the v* releases.
+
       - name: Publish the release
         if: steps.src.outputs.present == 'true' && steps.rel.outputs.is == 'true'
         uses: softprops/action-gh-release@v2
