@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Guard Eye"
+rootProject.name = "GuardEye"
 include(":app", ":core")

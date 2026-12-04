@@ -31,8 +31,10 @@ RULES = [
     (re.compile(r'guardfraud247ListKey'), 'guardeyeListKey'),
     (re.compile(r'Guardfraud247-'), 'GuardEye-'),
     (re.compile(r'GuardFraud247-'), 'GuardEye-'),
+    (re.compile(r'Theme\.GuardFraud247'), 'Theme.GuardEye'),
+    (re.compile(r'rootProject\.name = "GuardFraud247"'), 'rootProject.name = "GuardEye"'),
     (re.compile(r"(?<![A-Za-z0-9_])(GuardFraud247|Guardfraud247|GUARDFRAUD247)'s"), "Guard Eye's"),
-    (re.compile(r'(?<![A-Za-z0-9_])(GuardFraud247|Guardfraud247|GUARDFRAUD247)(?![A-Za-z0-9_])'), 'Guard Eye'),
+    (re.compile(r'(?<![A-Za-z0-9_.])(GuardFraud247|Guardfraud247|GUARDFRAUD247)(?![A-Za-z0-9_])'), 'Guard Eye'),
     (re.compile(r'(?<![a-z.])new-soft-group\.net/privacy'), 'guardeye.new-soft-group.net/privacy'),
 ]
 if do_codes:
