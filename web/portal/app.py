@@ -883,7 +883,7 @@ def create_app(config: dict | None = None) -> Flask:
         expires = add_months(now_utc(), months).date().isoformat()
         if count > 1:
             batch, data = issue_batch(plan["id"], months, count, to, current_org()["email"], note)
-            filename = f"guardfraud247-codes-{batch}.csv"
+            filename = f"guardeye-codes-{batch}.csv"
             sent, message = (False, "")
             if to and request.form.get("send") == "email":
                 sent, message = send_batch_email(to, filename, data, count, label, plan["name"])
@@ -913,7 +913,7 @@ def create_app(config: dict | None = None) -> Flask:
     @admin_required
     def admin_batch_download(name):
         """One-time download of a batch file. The file is deleted once it has been fetched."""
-        if not re.fullmatch(r"guardfraud247-codes-B\d{8}-[0-9A-F]{6}\.csv", name):
+        if not re.fullmatch(r"guardeye-codes-B\d{8}-[0-9A-F]{6}\.csv", name):
             abort(404)
         path = Path(app.config["BATCH_DIR"]) / name
         if not path.exists():
@@ -1050,7 +1050,7 @@ def create_app(config: dict | None = None) -> Flask:
             abort(404, "No invitation file is waiting. Codes are shown once; invite again if they were lost.")
         from flask import Response
         return Response(data, mimetype="text/csv",
-                        headers={"Content-Disposition": "attachment; filename=guardfraud247-invitations.csv", "Cache-Control": "no-store"})
+                        headers={"Content-Disposition": "attachment; filename=guardeye-invitations.csv", "Cache-Control": "no-store"})
 
     @app.post("/portal/members/<int:member_id>/revoke")
     @subscription_required
