@@ -38,8 +38,12 @@ jobs:
         if: steps.src.outputs.present == 'true'
         with: { distribution: temurin, java-version: '17' }
 
-      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
         if: steps.src.outputs.present == 'true'
+      # The ubuntu-latest runner ships the Android SDK; accept its licences so Gradle can fetch build-tools.
+      - name: Accept Android SDK licences
+        if: steps.src.outputs.present == 'true'
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
       - name: Restore the upload keystore
         if: steps.src.outputs.present == 'true' && startsWith(github.ref, 'refs/tags/v')
