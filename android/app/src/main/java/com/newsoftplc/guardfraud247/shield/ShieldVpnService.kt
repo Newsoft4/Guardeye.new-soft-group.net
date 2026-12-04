@@ -218,9 +218,10 @@ class ShieldVpnService : VpnService() {
                 while (running) {
                     val n = input.read(buf)
                     if (n < 0) break
-                    if (n == 0 || targets == null) continue
+                    val t = targets
+                    if (n == 0 || t == null) continue
                     val p = PacketParser.parse(buf, n) ?: continue
-                    runCatching { record(buf, n, p, targets) }
+                    runCatching { record(buf, n, p, t) }
                 }
             } catch (e: IOException) {
                 // Tunnel closed.
