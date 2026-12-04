@@ -1,0 +1,359 @@
+<title>Guard Eye by Newsoft International</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root {
+  --teal: #248F93; --deep: #0E3F42; --deeper: #082B2E; --ink: #15262A; --mute: #52666A;
+  --paper: #F6F8F8; --surface: #ffffff; --tint: #E6F1F1; --line: #D3DEDF; --coral: #F4AE8C; --coral-ink: #6B3516;
+  --ok: #17794b; --ok-bg: #dff3e8; --warn: #8f5a00; --warn-bg: #fbeccb; --bad: #b3261e; --bad-bg: #fbe1de;
+  --accent: var(--teal); --accent-fg: #ffffff; --bg: var(--paper); --fg: var(--ink); --sunk: var(--tint);
+  --brand: #D1261B;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0B1A1C; --surface: #122527; --tint: #173133; --line: #27474A; --ink: #E4EEEE; --mute: #9FB6B8;
+    --teal: #5FC3C6; --deep: #0A2A2C; --deeper: #061C1E; --accent-fg: #04201F; --coral: #D98E68; --coral-ink: #FFE4D4;
+    --ok: #62d39a; --ok-bg: #123524; --warn: #f0c064; --warn-bg: #3a2c0c; --bad: #ff9a92; --bad-bg: #431a17;
+    --brand: #FF6A50;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0B1A1C; --surface: #122527; --tint: #173133; --line: #27474A; --ink: #E4EEEE; --mute: #9FB6B8;
+  --teal: #5FC3C6; --deep: #0A2A2C; --deeper: #061C1E; --accent-fg: #04201F; --coral: #D98E68; --coral-ink: #FFE4D4;
+  --ok: #62d39a; --ok-bg: #123524; --warn: #f0c064; --warn-bg: #3a2c0c; --bad: #ff9a92; --bad-bg: #431a17;
+  color-scheme: dark;
+  --brand: #FF6A50;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 Manrope, "Segoe UI", system-ui, sans-serif; }
+a { color: var(--accent); }
+img, video { max-width: 100%; }
+
+/* header and footer */
+.bar { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; }
+.bar-in { max-width: 1080px; margin: 0 auto; padding-inline: 20px; }
+.bar .bar-in { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; padding-block: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: 0.04em; color: var(--brand); text-decoration: none; margin-right: auto; }
+.brand img { border-radius: 9px; }
+.brand small { color: var(--mute); font-weight: 500; font-size: 13px; letter-spacing: 0; margin-left: -6px; align-self: flex-end; padding-bottom: 3px; }
+.wordmark { font-weight: 800; letter-spacing: 0.2em; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; }
+nav a { text-decoration: none; font-weight: 600; font-size: 15px; color: var(--fg); }
+nav a:hover { color: var(--accent); }
+footer { border-top: 1px solid var(--line); color: var(--mute); font-size: 14px; background: var(--surface); }
+.foot { display: grid; gap: 18px 40px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); padding-block: 28px; line-height: 1.6; }
+.foot a { color: inherit; }
+.foot-note { grid-column: 1 / -1; margin: 0; padding-top: 10px; border-top: 1px solid var(--line); max-width: none; }
+
+/* generic page (portal, forms) */
+main.page { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; display: flex; flex-direction: column; gap: 28px; }
+h1 { font-size: clamp(30px, 4.6vw, 44px); line-height: 1.08; margin: 0; letter-spacing: -0.025em; text-wrap: balance; font-weight: 800; }
+h2 { font-size: clamp(24px, 3vw, 30px); margin: 0; letter-spacing: -0.02em; font-weight: 800; line-height: 1.15; }
+h3 { font-size: 17px; margin: 0; font-weight: 700; }
+p { margin: 0; max-width: 66ch; }
+.lead { font-size: 18.5px; color: var(--mute); }
+.intro { font-size: 17px; max-width: 62ch; }
+.label { font-size: 13px; font-weight: 600; color: var(--mute); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.big { font-size: 32px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: -0.02em; }
+.mute { color: var(--mute); font-size: 14.5px; }
+.small-print { color: var(--mute); font-size: 14px; max-width: 70ch; }
+.flash { background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 12px 16px; font-weight: 600; margin-top: 16px; }
+.pill { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 3px 11px; border-radius: 99px; white-space: nowrap; }
+.pill.ok { background: var(--ok-bg); color: var(--ok); } .pill.warn { background: var(--warn-bg); color: var(--warn); } .pill.bad { background: var(--bad-bg); color: var(--bad); }
+form.stack { max-width: 440px; }
+.narrow-page { max-width: 560px; }
+label { font-weight: 600; font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+input[type=text], input[type=email], input[type=password], input[type=search], input[type=number] {
+  font: inherit; padding: 11px 13px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--fg); width: 100%;
+}
+.code-input { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.08em; text-transform: uppercase; font-size: 17px; }
+input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button, .button { font: inherit; font-weight: 700; cursor: pointer; border-radius: 9px; padding: 11px 20px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-fg); text-decoration: none; display: inline-block; line-height: 1.3; }
+button.quiet, .button.quiet { background: transparent; color: var(--accent); border-color: var(--line); }
+.button.small { padding: 7px 14px; font-size: 14px; }
+.button.light { background: #fff; color: var(--deep); border-color: #fff; }
+.button.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,0.45); }
+button.link { background: none; border: 0; padding: 0; color: var(--accent); font-weight: 600; }
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.table-wrap table { min-width: 620px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 13px; color: var(--mute); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+code, pre, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13.5px; }
+pre { background: var(--sunk); border-radius: 10px; padding: 14px; overflow-x: auto; margin: 0; }
+.keybox { background: var(--ok-bg); color: var(--ok); border-radius: 10px; padding: 14px; overflow-wrap: anywhere; }
+
+/* public site */
+.section { padding-block: 64px; display: flex; flex-direction: column; gap: 22px; }
+.band { background: var(--tint); padding-block: 64px; }
+.band .bar-in { display: flex; flex-direction: column; gap: 22px; }
+.band .split, .section.split { display: grid; gap: 40px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); align-items: start; }
+.split > div { display: flex; flex-direction: column; gap: 12px; }
+
+.hero { background: var(--deep); color: #fff; overflow: hidden; position: relative; }
+.hero::after { content: ""; position: absolute; inset: auto -10% -40% auto; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(closest-side, rgba(36,143,147,0.55), transparent 70%); pointer-events: none; }
+.hero-in { display: grid; gap: 40px; grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr); align-items: center; padding-block: 72px 80px; position: relative; }
+.hero h1 { font-size: clamp(48px, 7.6vw, 88px); line-height: 0.96; letter-spacing: -0.035em; font-weight: 800; }
+.hero h1 .first { display: block; font-size: 1.12em; font-weight: 800; -webkit-text-stroke: 0.6px currentColor; }
+.hero .lead { color: rgba(255,255,255,0.82); font-size: 19px; max-width: 54ch; }
+.hero-copy { display: flex; flex-direction: column; gap: 22px; }
+.hero-note { font-size: 14px; color: rgba(255,255,255,0.68); }
+
+.phone { margin: 0; justify-self: center; width: min(100%, 340px); background: var(--deeper); border: 1px solid rgba(255,255,255,0.14); border-radius: 30px; padding: 18px 16px 14px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 30px 60px -30px rgba(0,0,0,0.7); }
+.phone-top { display: flex; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,0.7); padding-inline: 4px; }
+.dot::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #62d39a; margin-right: 6px; }
+.alert { background: #fff; color: var(--ink); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; border-left: 6px solid var(--coral); }
+.alert-head { font-size: 12.5px; font-weight: 700; color: var(--coral-ink); }
+.alert-title { font-size: 17px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
+.alert dl { margin: 0; display: grid; gap: 5px; font-size: 13.5px; }
+.alert dl div { display: grid; grid-template-columns: 92px 1fr; gap: 8px; }
+.alert dt { color: var(--mute); } .alert dd { margin: 0; }
+.alert-actions { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 2px; }
+.chip { font-size: 13px; font-weight: 700; padding: 7px 12px; border-radius: 8px; background: var(--tint); color: var(--deep); }
+.chip.strong { background: var(--teal); color: #fff; }
+.score { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 14px; border-radius: 14px; background: rgba(255,255,255,0.08); font-size: 13.5px; color: rgba(255,255,255,0.75); }
+.score strong { font-size: 24px; color: #fff; font-variant-numeric: tabular-nums; }
+.phone figcaption { font-size: 12.5px; color: rgba(255,255,255,0.6); padding-inline: 4px; line-height: 1.45; }
+
+.ledger { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.ledger td:first-child { font-weight: 700; width: 38%; }
+.ledger th, .ledger td { padding: 14px 18px; }
+@media (max-width: 640px) { .ledger td { display: block; width: auto; } .ledger td:first-child { border-bottom: 0; padding-bottom: 0; } .ledger thead { display: none; } }
+
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.steps li { counter-increment: step; display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 3px solid var(--teal); }
+.steps li::before { content: counter(step); font-weight: 800; font-size: 28px; color: var(--teal); letter-spacing: -0.03em; line-height: 1; }
+.steps.plain { grid-template-columns: 1fr; gap: 12px; }
+.steps.plain li { border-top: 0; padding-top: 0; flex-direction: row; gap: 14px; align-items: baseline; }
+.steps.plain li::before { font-size: 20px; min-width: 20px; }
+
+.video { width: 100%; border-radius: var(--radius); background: #000; aspect-ratio: 16 / 9; border: 1px solid var(--line); }
+.coral { background: var(--coral); color: var(--coral-ink); border-radius: var(--radius); padding: 26px; }
+@media (prefers-color-scheme: dark) { .coral { color: #FFE4D4; } }
+.coral h3 { font-size: 20px; letter-spacing: -0.01em; }
+
+.codebox { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; gap: 14px; }
+.codebox input { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.08em; text-transform: uppercase; font-size: 17px; }
+.download { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.download > div { display: flex; flex-direction: column; gap: 10px; }
+
+@media (max-width: 760px) {
+  .hero-in { grid-template-columns: 1fr; padding-block: 48px 56px; }
+  .section, .band { padding-block: 44px; }
+}
+.laws { margin: 4px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; }
+.laws a { color: inherit; font-weight: 600; }
+.admin-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items: start; }
+select { font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--fg); width: 100%; }
+.code-big { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 26px; font-weight: 700; letter-spacing: 0.08em; text-align: center; }
+.card.private { border-color: var(--coral); background: color-mix(in srgb, var(--coral) 18%, var(--surface)); }
+textarea { font: inherit; padding: 11px 13px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--fg); width: 100%; resize: vertical; }
+
+.preview-note { background: var(--warn-bg); color: var(--warn); font-weight: 600; font-size: 14px; text-align: center; padding: 8px 16px; }
+.screens { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 22px; }
+.screens img { width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 18px 40px -28px rgba(0,0,0,.45); }
+</style>
+<div id="top" class="preview-note">guardeye.new-soft-group.net. Sign-in, registration, the access-code form and the administrator panel run on the organisation portal at new-soft-group.net.</div>
+
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="#top"><img src="img/guardeye-eye.svg" alt="" width="34" height="34">Guard Eye<small>by Newsoft International</small></a>
+  <nav aria-label="Main">
+    
+    
+      <a href="#stops">What it stops</a>
+      <a href="demo.html">Interactive demo</a>
+      <a href="#organisations">For organisations</a>
+      <a href="https://new-soft-group.net/access">Access code</a>
+    
+    
+    
+      <a href="#top">Sign in</a>
+      <a class="button small" href="#download">Get the app</a>
+    
+  </nav>
+</div></header>
+<main class="">
+  
+  
+
+<section class="hero">
+  <div class="bar-in hero-in">
+    <div class="hero-copy">
+      <h1><span class="first">Your phone.</span>Nobody else's.</h1>
+      <p class="lead">Guard Eye stops remote-control apps from seeing or steering your phone, and tells you the moment anything tries. Newsoft International built it to protect everyday bank users from scammers, and to give every mobile phone user more protection than the phone alone provides.</p>
+      <div class="row">
+        <a class="button light" href="#download">Download for Android</a>
+        <a class="button ghost" href="#demo">Watch the demo</a>
+      </div>
+      <p class="hero-note">A paid app. No account on the phone, no phone number, no personal data collected.</p>
+    </div>
+
+    <figure class="phone" aria-label="Guard Eye alert on a phone">
+      <div class="phone-top"><span>Guard Eye</span><span class="dot">Shield on</span></div>
+      <div class="alert">
+        <div class="alert-head">Blocked just now</div>
+        <div class="alert-title">A screen-sharing app tried to connect</div>
+        <dl>
+          <div><dt>App</dt><dd>“Support Helper” (installed 4 min ago)</dd></div>
+          <div><dt>Wanted</dt><dd>to show your screen to someone else</dd></div>
+          <div><dt>Connecting to</dt><dd>Another country (approximate)</dd></div>
+          <div><dt>While</dt><dd>you were on a call</dd></div>
+        </dl>
+        <div class="alert-actions"><span class="chip strong">Keep blocked</span><span class="chip">Uninstall app</span></div>
+      </div>
+      <div class="score"><span>Security score</span><strong>82</strong></div>
+      <figcaption>Guard Eye records each attempt as a footprint you can hand to your bank or the police.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="stops" class="bar-in section">
+  <h2>What it stops</h2>
+  <p class="intro">Most phone fraud today starts with a call. The caller talks you into installing an app that lets them see your screen, read your one-time passwords and move your money. Guard Eye works at exactly that moment.</p>
+  <table class="ledger">
+    <thead><tr><th>When someone tries to</th><th>Guard Eye</th></tr></thead>
+    <tbody>
+      <tr><td>Install a remote-control or screen-sharing app</td><td>cuts its internet connection, so no session can start. 15 known apps are on the list today, updated daily.</td></tr>
+      <tr><td>Install one of those apps while you are on a call</td><td>shows a full-screen warning and makes you wait 10 minutes before the shield can be switched off. Pressure from a caller stops working.</td></tr>
+      <tr><td>Give you a fake banking app</td><td>checks the app's digital signature against the genuine publisher and flags a mismatch.</td></tr>
+      <tr><td>Record your phone call without your consent</td><td>warns you the moment any app on the phone starts recording during a call, names the apps able to record calls, and keeps the time as evidence. Recording by the other party or the network cannot be seen from your phone, and the app says so.</td></tr>
+      <tr><td>Gain the power to read your screen, start casting or debugging</td><td>alerts you at once, with the approximate location and the system details of the attempt where the phone can see them.</td></tr>
+      <tr><td>Take over the whole phone</td><td>one button cuts every app's internet. Calls and SMS keep working so you can reach your bank.</td></tr>
+      <tr><td>Call you from a number other users have reported</td><td>warns you before you answer. Numbers are scrambled on your phone; Newsoft never sees who called you.</td></tr>
+      <tr><td>Ring you when you want peace</td><td>Quiet hours: for the times you choose, incoming calls are declined before the phone rings. Internet, SMS and your own calls carry on; numbers you list and anyone who rings twice in three minutes still get through.</td></tr>
+      <tr><td>Get away with it after you realise</td><td>Recovery mode, one button: cut every app's internet, remove what was installed in the last 48 hours, write the incident report, call your bank's fraud line. All offline.</td></tr>
+      <tr><td>Screenshot or record your private documents</td><td>keeps them in a vault that cannot be captured, behind your fingerprint or face.</td></tr>
+    </tbody>
+  </table>
+  <p class="small-print">Guard Eye cannot block screenshots inside other apps, protect a rooted phone, or promise to catch every piece of advanced spyware. It says so in the app, every time.</p>
+</section>
+
+<section class="band">
+  <div class="bar-in">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Install and scan.</strong> Guard Eye lists every app on the phone that can control it or watch it, and gives you a security score.</li>
+      <li><strong>Turn the shield on.</strong> A local firewall, on the phone itself, drops the connections of known remote-control apps. Nothing leaves the phone.</li>
+      <li><strong>Get told at once.</strong> Any new app with screen or control powers triggers an alert you cannot miss, even mid-call.</li>
+      <li><strong>Keep the footprint.</strong> Every attempt is recorded. Export it as a PDF for your bank, your employer or the police.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="screens" class="bar-in section">
+  <h2>The app, as it runs</h2>
+  <p class="intro">Five screens from Guard Eye on a phone: Home with the Shield on, the Apps check, the Vault, Settings and the Alerts log.</p>
+  <div class="screens">
+    <img src="img/screens/01-home.jpg" alt="Guard Eye home screen: safety score, Remote-access shield switched on, I think I have been scammed and Panic lockdown buttons" loading="lazy">
+    <img src="img/screens/02-apps.jpg" alt="Apps screen: fake apps, remote-control apps, apps with powerful access and apps installed from outside an app store" loading="lazy">
+    <img src="img/screens/03-vault.jpg" alt="Vault screen with the Unlock the vault button" loading="lazy">
+    <img src="img/screens/04-settings.jpg" alt="Settings screen: background watch, list of risky apps, apps you allowed" loading="lazy">
+    <img src="img/screens/05-alerts.jpg" alt="Alerts screen: your screen is being shown on another display, Panic lockdown started, USB debugging was switched on" loading="lazy">
+  </div>
+</section>
+
+<section id="demo" class="bar-in section">
+  <h2>See it work</h2>
+  <p class="intro">Under two minutes, no sound needed. A scam call, a blocked app, a fake banking app, a lockdown and the vault.</p>
+  <video controls preload="metadata" playsinline poster="img/demo-poster.jpg" class="video">
+    <source src="video/guardeye-demo.mp4" type="video/mp4">
+    Your browser cannot play this video. <a href="video/guardeye-demo.mp4">Download it instead.</a>
+  </video>
+  <p class="small-print">The video shows the app's design on a phone mock-up. Screens may differ slightly in the released app.</p>
+</section>
+
+<section class="bar-in section split">
+  <div>
+    <h2>High-risk mode</h2>
+    <p>For journalists, human rights defenders and environmental activists, the threat is not a scam caller but spyware that hides. High-risk mode tightens every check, watches for the indicators that digital-rights researchers publish, and keeps a tamper-evident log you can share with a trusted organisation.</p>
+    <p>High-risk mode is a paid feature, unlocked with an access code from Newsoft. Nothing about it phones home.</p>
+  </div>
+  <div class="coral">
+    <h3>Hosted in Switzerland</h3>
+    <p>Guard Eye's only server publishes one signed file, the list of risky apps, from Infomaniak in Switzerland under the Swiss Federal Act on Data Protection. The server receives nothing from your phone, keeps download logs for no more than seven days, and holds no accounts for phone owners.</p>
+    <p>Newsoft International Ltd, which develops the app, is bound by the UK GDPR and the Data Protection Act 2018. Newsoft Plc, which markets it in Nigeria, is bound by the Nigeria Data Protection Act 2023 for its own activities.</p>
+    <ul class="laws">
+      <li><a href="https://www.fedlex.admin.ch/eli/cc/2022/491/en">Swiss Federal Act on Data Protection (FADP, SR 235.1)</a></li>
+      <li><a href="https://www.edoeb.admin.ch/en">Swiss Federal Data Protection and Information Commissioner</a></li>
+      <li><a href="https://www.legislation.gov.uk/ukpga/2018/12/contents">UK Data Protection Act 2018 and UK GDPR</a>, supervised by the <a href="https://ico.org.uk/">Information Commissioner's Office</a></li>
+      <li><a href="https://ndpc.gov.ng/">Nigeria Data Protection Act 2023</a>, for Newsoft Plc's marketing in Nigeria</li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">EU General Data Protection Regulation, for users in the European Union</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="organisations" class="band">
+  <div class="bar-in split">
+    <div>
+      <h2>For banks, fintechs and regulators</h2>
+      <p>Newsoft gives your organisation one access code or API key. Open your portal with it, then invite your employees, as many as agreed with Newsoft, each with a personal join code for the app. Your fraud team also gets the signed risk list, the app-check API and the working demo.</p>
+      <p><a class="button" href="https://new-soft-group.net/organisations">Plans and portal</a></p>
+    </div>
+    <form class="codebox" method="post" action="https://new-soft-group.net/access">
+      <input type="hidden" name="csrf" value="pQJuq5kodJTngX3OyvUW86HVc94dnGGOGUNZWnpQZ4E">
+      <h3>Have an access code?</h3>
+      <p>Once your payment is confirmed, Newsoft issues your access code and sends it to your registered contact email. A code runs for 1 month, 3 months, 1 year, 2 years or 3 years. Enter it here to open your organisation's portal.</p>
+      <label for="code">Access code <input id="code" name="code" type="text" placeholder="GEY-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" required></label>
+      <button type="submit">Open the portal</button>
+    </form>
+  </div>
+</section>
+
+<section id="download" class="bar-in section">
+  <h2>Get Guard Eye</h2>
+  <div class="download">
+    <div>
+      <h3>Android 8.0 and newer</h3>
+      <p>Guard Eye is a paid app. High-risk mode is unlocked separately with an access code from Newsoft.</p>
+      <p><a class="button" href="https://github.com/Newsoft4/Guardeye.new-soft-group.net/releases/latest/download/guardeye.apk">Download the APK</a></p>
+      <p class="small-print">Direct install from Newsoft's GitHub release. Android will ask you once to allow installs from your browser. Check the file is signed by Newsoft International Ltd before you install; every release is listed at <a href="https://github.com/Newsoft4/Guardeye.new-soft-group.net/releases">github.com/Newsoft4/Guardeye.new-soft-group.net/releases</a>.</p>
+      <p><span class="pill warn">Google Play listing to follow</span></p>
+    </div>
+    <div>
+      <h3>iPhone</h3>
+      <p>Apple does not let one app see or block another, so the iPhone edition offers the health check, the vault and scam guidance. It follows the Android release.</p>
+    </div>
+    <div>
+      <h3>Questions</h3>
+      <p class="mute">All enquiries are handled by email.</p>
+      <p><a href="mailto:enquiry@new-soft-group.net">enquiry@new-soft-group.net</a></p>
+      <p>Privacy matters: <a href="mailto:privacy@new-soft-group.net">privacy@new-soft-group.net</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer><div class="bar-in foot">
+  <div>
+    <strong>Newsoft International Ltd</strong><br>
+    Winstre Road, Borehamwood, London, United Kingdom. Company number 11564121.<br>
+    Software developed by Newsoft International Ltd, UK, and marketed by Newsoft Plc, Suite 409, Adamawa Plaza, Central Business District, Abuja, Nigeria. “Newsoft” on this site means Newsoft International Ltd.
+  </div>
+  <div>
+    <a href="mailto:enquiry@new-soft-group.net">enquiry@new-soft-group.net</a><br>
+    <a href="mailto:privacy@new-soft-group.net">privacy@new-soft-group.net</a><br>
+  </div>
+  <div>
+    <a href="#top">Privacy policy</a><br>
+    <a href="#organisations">For organisations</a><br>
+    <a href="https://guardeye.new-soft-group.net">guardeye.new-soft-group.net</a> · <a href="https://new-soft-group.net">new-soft-group.net</a>
+  </div>
+  <p class="foot-note">Guard Eye is hosted in Switzerland under Swiss data protection law. It collects no personal data from phone owners.</p>
+</div></footer>
+
+<script>
+document.querySelectorAll('form').forEach(f => f.addEventListener('submit', e => {
+  e.preventDefault();
+  const n = document.querySelector('.preview-note'); n.textContent = 'In this preview the form does nothing. On the live site the code is checked and, if valid, the portal opens for your organisation.';
+  n.scrollIntoView({behavior: 'smooth', block: 'center'});
+}));
+</script>

@@ -1,0 +1,94 @@
+name: Build Guard Eye APK
+
+# Builds the Android app in android/ and publishes a signed APK (direct install) and AAB (Google Play).
+# - Every push to main that touches android/ builds a debug APK as a workflow artifact (smoke test).
+# - A tag v1.2.3 builds the signed release, creates a GitHub Release and attaches guardeye.apk,
+#   which the website links to as .../releases/latest/download/guardeye.apk.
+#
+# Secrets to add once (Settings > Secrets and variables > Actions):
+#   GUARDEYE_KEYSTORE_BASE64   base64 of android/upload.jks   (base64 -w0 upload.jks)
+#   GUARDEYE_STOREPASSWORD     keystore password
+#   GUARDEYE_KEYALIAS          key alias (guardeye)
+#   GUARDEYE_KEYPASSWORD       key password
+#   GUARDEYE_LIST_PUBLIC_KEY   base64 public key of the production risk-list signing key
+
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/build-apk.yml']
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the Android source is present
+        id: src
+        run: |
+          if [ -f android/gradlew ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else
+            echo "::warning::android/gradlew not found. Push the Android source tree into android/ (see android/README.md)."; echo "present=false" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/setup-java@v4
+        if: steps.src.outputs.present == 'true'
+        with: { distribution: temurin, java-version: '17' }
+
+      - uses: android-actions/setup-android@v3
+        if: steps.src.outputs.present == 'true'
+
+      - name: Restore the upload keystore
+        if: steps.src.outputs.present == 'true' && startsWith(github.ref, 'refs/tags/v')
+        env:
+          KS: ${{ secrets.GUARDEYE_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$KS" || { echo "::error::GUARDEYE_KEYSTORE_BASE64 secret is missing"; exit 1; }
+          echo "$KS" | base64 -d > android/upload.jks
+          cat > android/keystore.properties <<EOF
+          storeFile=upload.jks
+          storePassword=${{ secrets.GUARDEYE_STOREPASSWORD }}
+          keyAlias=${{ secrets.GUARDEYE_KEYALIAS }}
+          keyPassword=${{ secrets.GUARDEYE_KEYPASSWORD }}
+          EOF
+
+      - name: Build debug APK (smoke test)
+        if: steps.src.outputs.present == 'true' && !startsWith(github.ref, 'refs/tags/v')
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew --no-daemon :app:assembleDebug
+
+      - name: Build signed release APK and AAB
+        if: steps.src.outputs.present == 'true' && startsWith(github.ref, 'refs/tags/v')
+        working-directory: android
+        env:
+          LIST_KEY: ${{ secrets.GUARDEYE_LIST_PUBLIC_KEY }}
+        run: |
+          test -n "$LIST_KEY" || { echo "::error::GUARDEYE_LIST_PUBLIC_KEY secret is missing"; exit 1; }
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleRelease :app:bundleRelease \
+            -PguardeyeListKey="$LIST_KEY" -Pguardfraud247ListKey="$LIST_KEY"
+          cp app/build/outputs/apk/release/app-release.apk ../guardeye.apk
+          cp app/build/outputs/bundle/release/app-release.aab ../guardeye.aab
+          sha256sum ../guardeye.apk ../guardeye.aab > ../SHA256SUMS.txt
+
+      - name: Upload debug APK
+        if: steps.src.outputs.present == 'true' && !startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v4
+        with: { name: guardeye-debug-apk, path: android/app/build/outputs/apk/debug/*.apk }
+
+      - name: Publish the release
+        if: steps.src.outputs.present == 'true' && startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Guard Eye ${{ github.ref_name }}
+          files: |
+            guardeye.apk
+            guardeye.aab
+            SHA256SUMS.txt
+          body: |
+            Guard Eye ${{ github.ref_name }} for Android 8.0 and newer.
+            Direct install: download guardeye.apk, open it, allow the install when Android asks. The APK is signed by Newsoft International Ltd; its SHA-256 is in SHA256SUMS.txt.
+            guardeye.aab is the bundle for Google Play.
